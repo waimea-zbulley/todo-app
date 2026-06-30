@@ -1,0 +1,21 @@
+{% extends 'pages/_base.jinja' %}
+
+
+{% block content %}
+
+  <h2>New Item</h2>
+
+  <form method="post" action="/item/new">
+    <label>
+      Name
+      <input type="text" name="name" required>
+    </label>
+    <label>
+      Priority
+      <input type="int" name="priority" required>
+    </label>
+  
+  <button>Add Item</button>
+  </form>
+
+{% endblock %}

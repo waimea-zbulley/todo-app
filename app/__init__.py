@@ -31,18 +31,47 @@ def show_welcome():
 #-----------------------------------------------------------
 # Creature list page - Show all the creatures
 #-----------------------------------------------------------
-@app.get("/creatures")
-def show_all_creatures():
+@app.get("/items")
+def show_all_items():
     with connect_db() as db:
         sql = """
-            SELECT id, species, name
-            FROM creatures
+            SELECT id, name, priority, complete
+            FROM items
         """
         params = ()
-        creatures = db.execute(sql, params).fetchall()
+        items = db.execute(sql, params).fetchall()
 
-        return render_template("pages/creature_list.jinja", creatures=creatures)
+        return render_template("pages/items.jinja", items=items)
 
+@app.get("/item/new")
+def new_item_form():
+    return render_template("pages/new_item.jinja")
+
+@app.post("/item/new")
+def process_item_form():
+    
+    # Get the form data
+    name = request.form.get("name", "unknown").strip()
+    priority = request.form.get("priority", 0)
+
+    # Connect with the DB
+    with connect_db() as db:
+
+
+        sql = """
+            INSERT INTO items (name, priority, complete)
+            VALUES (?, ?, 0)
+        """
+
+        params = (name, priority)
+
+        # Run the query
+        db.execute(sql, params)
+
+        flash(f"Item {name} added successfully")
+
+        # Done so back to list
+        return redirect("/items")
 
 #-----------------------------------------------------------
 # Help page - Show some help

@@ -15,24 +15,25 @@
 #     SEED_DATA = "INSERT INTO name (...)" or None
 #----------------------------------------------------------------------------
 
-class CreatureTable:
+class ItemsTable:
 
-    NAME = "creatures"
+    NAME = "items"
 
     SCHEMA = """
-        CREATE TABLE creatures (
+        CREATE TABLE items (
             id      INTEGER PRIMARY KEY AUTOINCREMENT,
-            species TEXT NOT NULL,
-            name    TEXT NOT NULL
+            name TEXT NOT NULL,
+            priority    INTEGER NOT NULL DEFAULT 3,
+            complete    INTEGER NOT NULL DEFAULT 0
         )
     """
 
     SEED_DATA = """
-        INSERT INTO creatures (species, name)
+        INSERT INTO items (name, priority, complete)
         VALUES
-            ("Dragon",  "Pippa"),
-            ("Unicorn", "Barry"),
-            ("Vampire", "Helen")
+            ("Eat a plum", 5, 1),
+            ("Mark 200DTD tests", 1, 0),
+            ("File a lawsuit against Nintendo", 4, 0)
     """
 
 # Add more table classes here...
@@ -55,7 +56,7 @@ class CreatureTable:
 #----------------------------------------------------------------------------
 
 TABLES = [
-    CreatureTable,
+    ItemsTable,
     # Add more tables here...
 ]
 
