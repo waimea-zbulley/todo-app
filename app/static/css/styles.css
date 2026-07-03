@@ -4,10 +4,21 @@
 ===========================================================*/
 
 :root {
-    --text-col:         #244;
+    --text-col:         color-mix(in srgb, var(--primary-col), #fff 80%);
+    --text-col-pri:         color-mix(in srgb, var(--primary-col), #fff 60%);
 
-    --back-col:         #dff;
-    --back-col-dark:    #bdd;
+
+    --back-col:         #1E2633;
+    --back-col-dark:    #323F54;
+    
+    --primary-col: #365587;
+    --primary-col-dark: color-mix(in srgb, var(--primary-col), #000 40%);
+
+
+
+    --secondary-col: #831740;
+
+    --accent-col: #df4b72;
 
     --border-col:       #355;
 
@@ -34,6 +45,72 @@ main {
     max-width: 60rem;
     margin-inline: auto;
     padding: 1rem;
+}
+
+#items {
+    display: flex;
+    flex-direction: column;
+
+    .item {
+        width: 100%;
+        margin-top: 1rem;
+        background-color: var(--primary-col-dark);
+        padding: 1rem;
+        border-radius: 2rem;
+
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+
+        h3 {
+            font-size: 2rem;
+            flex: 1;
+        }
+
+        p {
+            font-size: 1.5rem;
+            color: var(--text-col-pri);
+        }
+
+        img {
+            
+            width: 3rem;
+        }
+    }
+
+}
+
+#items {
+    display: flex;
+    flex-direction: column;
+
+    .completed-item {
+        width: 100%;
+        margin-top: 1rem;
+        background-color: color-mix(in srgb, var(--primary-col-dark), #ffffff24 80%);
+        padding: 1rem;
+        border-radius: 2rem;
+
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+
+        h3 {
+            font-size: 2rem;
+            flex: 1;
+        }
+
+        p {
+            font-size: 1.5rem;
+            color: var(--text-col-pri);
+        }
+
+        img {
+            
+            width: 3rem;
+        }
+    }
+
 }
 
 

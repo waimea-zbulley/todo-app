@@ -23,25 +23,26 @@ app = Flask(__name__)
 #-----------------------------------------------------------
 # Welcome page
 #-----------------------------------------------------------
-@app.get("/")
-def show_welcome():
-    return render_template("pages/welcome.jinja")
+# @app.get("/")
+# def show_welcome():
+#     return render_template("pages/home.jinja")
 
 
 #-----------------------------------------------------------
 # Creature list page - Show all the creatures
 #-----------------------------------------------------------
-@app.get("/items")
+@app.get("/")
 def show_all_items():
     with connect_db() as db:
         sql = """
             SELECT id, name, priority, complete
             FROM items
+            ORDER BY complete ASC, priority DESC
         """
         params = ()
         items = db.execute(sql, params).fetchall()
 
-        return render_template("pages/items.jinja", items=items)
+        return render_template("pages/home.jinja", items=items)
 
 @app.get("/item/new")
 def new_item_form():
@@ -71,7 +72,40 @@ def process_item_form():
         flash(f"Item {name} added successfully")
 
         # Done so back to list
-        return redirect("/items")
+        return redirect("/")
+
+
+@app.get("/item/<int:id>/complete")
+def complete_item(id):
+        
+    with connect_db() as db:
+        sql = """
+            UPDATE items SET complete = NOT complete
+            WHERE id = ?
+        """
+        params = (id,)
+        db.execute(sql, params)
+
+
+        # Back to the list
+        flash("Item updated", "success")
+        return redirect("/")
+
+@app.get("/item/<int:id>/delete")
+def delete_an_item(id):
+
+    # Deleting a creature
+    with connect_db() as db:
+        sql = """
+            DELETE FROM items
+            WHERE id=?
+        """
+        params = (id,)
+        db.execute(sql, params)
+
+        # Back to the list
+        flash("Item deleted", "success")
+        return redirect("/")
 
 #-----------------------------------------------------------
 # Help page - Show some help

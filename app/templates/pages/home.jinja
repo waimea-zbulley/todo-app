@@ -1,0 +1,61 @@
+{#=====================================================
+  Welcome page
+=====================================================#}
+
+{% extends 'pages/_base.jinja' %}
+
+
+
+{% block content %}
+
+    <h1 class="welcome">To-Do list</h1>
+
+    <section id="items">
+
+        {% for item in items %}
+
+          {% if item.complete == 0 %}
+            <div class="item">
+                <h3 >{{ item.name }}</h3>
+                <p> <strong>{{ item.priority }}</strong></p>
+                <a href="/item/{{ item.id }}/complete"><img src="/static/images/square-dashed.svg"></a>
+                <a href="item/{{ item.id }}/delete">del</a>
+              
+            </div>
+          {% endif %}
+
+          {% if item.complete == 1 %}
+              <div class="completed-item">
+                <h3 >{{ item.name }}</h3>
+                <p> <strong>{{ item.priority }}</strong></p>
+                <a href="/item/{{ item.id }}/complete"><img src="/static/images/check.svg"></a>
+                <a href="item/{{ item.id }}/delete">del</a>
+              </div>
+          {% endif %}
+
+        {% else %}
+
+            <p>No Items!</p>
+
+        {% endfor %}
+
+    </section>
+
+
+  <h2>New Item</h2>
+
+  <form method="post" action="/item/new">
+    <label>
+      Name
+      <input type="text" name="name" required>
+    </label>
+    <label>
+      Priority
+      <input type="int" name="priority" required>
+    </label>
+  
+  <button>Add Item</button>
+  </form>
+
+{% endblock %}
+
